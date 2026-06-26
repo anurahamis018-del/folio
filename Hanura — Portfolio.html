@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)file:///C:/Users/A/Downloads/hanura-profile_2.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hanura — Portfolio</title>
+  <link href="./Hanura — Portfolio_files/css2" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0c10;
+      --surface: #111418;
+      --card: #161b22;
+      --border: #21262d;
+      --accent: #00e5ff;
+      --accent2: #7c3aed;
+      --accent3: #22d3ee;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --green: #3fb950;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Mono', monospace;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── animated grid background ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── glowing orbs ── */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: .18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--accent2); top: -150px; left: -100px; animation: drift 12s ease-in-out infinite alternate; }
+    .orb-2 { width: 400px; height: 400px; background: var(--accent);  bottom: -100px; right: -80px;  animation: drift 15s ease-in-out infinite alternate-reverse; }
+
+    @keyframes drift { from { transform: translate(0,0); } to { transform: translate(40px, 30px); } }
+
+    /* ── layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* ── top bar ── */
+    .topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 64px;
+      opacity: 0;
+      animation: fadeUp .6s .1s forwards;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+    .topbar-label { font-size: .7rem; color: var(--muted); margin-left: 8px; letter-spacing: .12em; }
+
+    /* ── hero ── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 40px;
+      align-items: center;
+      margin-bottom: 64px;
+    }
+    .hero-left { opacity: 0; animation: fadeUp .7s .2s forwards; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0,229,255,.08);
+      border: 1px solid rgba(0,229,255,.2);
+      color: var(--accent);
+      font-size: .65rem;
+      letter-spacing: .14em;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -.02em;
+      background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+
+    .tagline {
+      font-size: .85rem;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 480px;
+    }
+
+    /* ── avatar ── */
+    .avatar-wrap {
+      opacity: 0;
+      animation: fadeUp .7s .35s forwards;
+      position: relative;
+    }
+    .avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 40px rgba(0,229,255,.15);
+    }
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.15), transparent);
+      border-radius: inherit;
+    }
+    .status-badge {
+      position: absolute;
+      bottom: -8px;
+      right: -8px;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: .6rem;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    /* ── section titles ── */
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: .65rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── roles ── */
+    .roles {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp .7s .4s forwards;
+    }
+    .role-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      transition: transform .2s, border-color .2s;
+    }
+    .role-card:hover { transform: translateY(-3px); border-color: rgba(0,229,255,.3); }
+    .role-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent2), var(--accent));
+    }
+    .role-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    .role-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .role-sub {
+      font-size: .72rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* ── skills ── */
+    .skills-section {
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp .7s .5s forwards;
+    }
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .skill-tag {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: .7rem;
+      color: var(--muted);
+      transition: all .2s;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      background: rgba(0,229,255,.06);
+      border-color: rgba(0,229,255,.3);
+      color: var(--accent);
+    }
+    .skill-tag.highlight {
+      background: rgba(124,58,237,.12);
+      border-color: rgba(124,58,237,.4);
+      color: #a78bfa;
+    }
+
+    /* ── experience ── */
+    .experience-section {
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp .7s .45s forwards;
+    }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 20px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .timeline-item:last-child { border-bottom: none; }
+    .timeline-date {
+      font-size: .65rem;
+      color: var(--accent);
+      letter-spacing: .08em;
+      padding-top: 2px;
+    }
+    .timeline-role {
+      font-family: 'Syne', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .timeline-org {
+      font-size: .68rem;
+      color: var(--muted);
+    }
+
+    /* ── projects ── */
+    .projects-section {
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeUp .7s .55s forwards;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .project-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      transition: transform .2s, border-color .2s;
+    }
+    .project-card:hover { transform: translateY(-3px); border-color: rgba(124,58,237,.4); }
+    .project-tag {
+      display: inline-block;
+      font-size: .6rem;
+      letter-spacing: .1em;
+      color: var(--accent3);
+      background: rgba(34,211,238,.08);
+      border: 1px solid rgba(34,211,238,.2);
+      border-radius: 100px;
+      padding: 3px 10px;
+      margin-bottom: 10px;
+    }
+    .project-title {
+      font-family: 'Syne', sans-serif;
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+    .project-desc {
+      font-size: .7rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .contact-section {
+      opacity: 0;
+      animation: fadeUp .7s .6s forwards;
+    }
+    .contact-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .contact-left { display: flex; flex-direction: column; gap: 16px; }
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .contact-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: rgba(0,229,255,.08);
+      border: 1px solid rgba(0,229,255,.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .contact-label { font-size: .6rem; color: var(--muted); margin-bottom: 2px; letter-spacing: .1em; }
+    .contact-val { font-size: .85rem; color: var(--text); }
+    .contact-val a { color: var(--accent); text-decoration: none; }
+    .contact-val a:hover { text-decoration: underline; }
+
+    /* copy button */
+    .copy-btn {
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .05em;
+      transition: opacity .2s, transform .2s;
+      white-space: nowrap;
+    }
+    .copy-btn:hover { opacity: .88; transform: scale(1.03); }
+    .copy-btn:active { transform: scale(.97); }
+
+    /* ── footer ── */
+    .footer {
+      margin-top: 60px;
+      text-align: center;
+      font-size: .65rem;
+      color: var(--border);
+      letter-spacing: .1em;
+      opacity: 0;
+      animation: fadeUp .7s .75s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .avatar-wrap { display: none; }
+      .roles { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .timeline-item { grid-template-columns: 1fr; gap: 4px; }
+      .contact-card { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="wrapper">
+
+    <!-- top bar -->
+    <div class="topbar">
+      <span class="dot dot-r"></span>
+      <span class="dot dot-y"></span>
+      <span class="dot dot-g"></span>
+      <span class="topbar-label">hanura.portfolio · v1.0</span>
+    </div>
+
+    <!-- hero -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="badge">
+          <span class="badge-dot"></span>
+          AVAILABLE FOR PROJECTS
+        </div>
+        <h1>Hanura</h1>
+        <p class="tagline">Code by day, networks by night.</p>
+      </div>
+      <div class="avatar-wrap">
+        <div class="avatar">H</div>
+        <div class="status-badge">
+          <span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.4s infinite;display:inline-block"></span>
+          Online
+        </div>
+      </div>
+    </div>
+
+    <!-- roles -->
+    <p class="section-title">Dual Expertise</p>
+    <div class="roles">
+      <div class="role-card">
+        <div class="role-icon">💻</div>
+        <div class="role-title">Software Developer</div>
+        <div class="role-sub">Building apps and tools with Python and JavaScript.</div>
+      </div>
+      <div class="role-card">
+        <div class="role-icon">🌐</div>
+        <div class="role-title">Network Technician</div>
+        <div class="role-sub">Setting up and troubleshooting LAN/WAN networks.</div>
+      </div>
+    </div>
+
+    <!-- skills -->
+    <div class="skills-section">
+      <p class="section-title">Tech Stack &amp; Tools</p>
+      <div class="skills-grid">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">HTML / CSS</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Linux</span>
+        <span class="skill-tag highlight">Cisco IOS</span>
+        <span class="skill-tag highlight">TCP/IP</span>
+        <span class="skill-tag highlight">VLAN</span>
+        <span class="skill-tag highlight">Routing &amp; Switching</span>
+        <span class="skill-tag highlight">Firewalls</span>
+        <span class="skill-tag highlight">Wi-Fi Setup</span>
+        <span class="skill-tag">DNS / DHCP</span>
+        <span class="skill-tag">VPN</span>
+        <span class="skill-tag">Network Monitoring</span>
+        <span class="skill-tag">Structured Cabling</span>
+      </div>
+    </div>
+
+    <!-- experience -->
+    <div class="experience-section">
+      <p class="section-title">Experience</p>
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-date">2025 — NOW</div>
+          <div>
+            <div class="timeline-role">Industrial Attachment</div>
+            <div class="timeline-org">Swahilipot Hub · dev tools, Git workflows, training</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">ONGOING</div>
+          <div>
+            <div class="timeline-role">Network Technician</div>
+            <div class="timeline-org">LAN setup, cabling, and Cisco device configuration</div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-date">ONGOING</div>
+          <div>
+            <div class="timeline-role">Hardware Maintenance</div>
+            <div class="timeline-org">PC diagnostics, repair, and scheduled upkeep</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- projects -->
+    <div class="projects-section">
+      <p class="section-title">Projects</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="project-tag">NETWORKING</span>
+          <div class="project-title">LAN Infrastructure Setup</div>
+          <div class="project-desc">Designed and deployed a structured LAN with VLAN segmentation.</div>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">DEVELOPMENT</span>
+          <div class="project-title">Portfolio Automation Tools</div>
+          <div class="project-desc">Built scripts to auto-generate PDF and Word reports.</div>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">MAINTENANCE</span>
+          <div class="project-title">PC Fleet Maintenance Plan</div>
+          <div class="project-desc">Created a recurring hardware checkup and repair schedule.</div>
+        </div>
+        <div class="project-card">
+          <span class="project-tag">TRAINING</span>
+          <div class="project-title">Git &amp; GitHub Workshop Notes</div>
+          <div class="project-desc">Documented Git workflows for fellow trainees at the hub.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- contact -->
+    <div class="contact-section">
+      <p class="section-title">Get in Touch</p>
+      <div class="contact-card">
+        <div class="contact-left">
+          <div class="contact-row">
+            <div class="contact-icon">👤</div>
+            <div>
+              <div class="contact-label">FULL NAME</div>
+              <div class="contact-val">Hanura</div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">✉️</div>
+            <div>
+              <div class="contact-label">EMAIL ADDRESS</div>
+              <div class="contact-val">
+                <a href="mailto:anurahamis018@gmail.com">anurahamis018@gmail.com</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-row">
+            <div class="contact-icon">🔧</div>
+            <div>
+              <div class="contact-label">SPECIALISATION</div>
+              <div class="contact-val">Development · Network Setup</div>
+            </div>
+          </div>
+        </div>
+        <button class="copy-btn" onclick="copyEmail()">Copy Email</button>
+      </div>
+    </div>
+
+    <div class="footer">© 2026 Hanura · Developer &amp; Network Technician</div>
+  </div>
+
+  <script>
+    function copyEmail() {
+      navigator.clipboard.writeText('anurahamis018@gmail.com').then(() => {
+        const btn = document.querySelector('.copy-btn');
+        const orig = btn.textContent;
+        btn.textContent = '✓ Copied!';
+        btn.style.background = 'linear-gradient(135deg,#22d3ee,#3fb950)';
+        setTimeout(() => {
+          btn.textContent = orig;
+          btn.style.background = '';
+        }, 2000);
+      });
+    }
+  </script>
+
+
+</body></html>
